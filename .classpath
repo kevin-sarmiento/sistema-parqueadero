@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="src" path="Sistema-Parqueadero-main/SistemaParqueadero/untitled/src"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/lib"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/lib (2)"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/lib (3)"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>

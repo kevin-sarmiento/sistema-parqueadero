@@ -11,11 +11,13 @@ import javafx.scene.control.*;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import modelo.Registro;
 import modelo.enums.TipoVehiculo;
 import servicio.RegistroService;
 import util.CalculadoraTarifa;
+import util.LectorPlacas;
 import util.SessionManager;
 
 import java.awt.*;
@@ -336,6 +338,28 @@ public class OperarioDashboardController {
         } catch (Exception e) {
             e.printStackTrace();
             mostrarError("Error al generar el recibo PDF: " + e.getMessage());
+        }
+    }
+    @FXML
+    private void handleCargarFoto() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Seleccionar foto de la placa");
+
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Imágenes", "*.png", "*.jpg", "*.jpeg")
+        );
+
+        File archivo = fileChooser.showOpenDialog(null);
+
+        if (archivo != null) {
+            String ruta = archivo.getAbsolutePath();
+
+            LectorPlacas lector = new LectorPlacas();
+            String placaLeida = lector.leerPlaca(ruta);
+
+            txtPlaca.setText(placaLeida);
+            lblMensaje.setText("Placa detectada: " + placaLeida);
+            lblMensaje.setStyle("-fx-text-fill: blue;");
         }
     }
 }

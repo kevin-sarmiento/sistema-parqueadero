@@ -52,6 +52,7 @@
                     <TextField fx:id="txtPlaca" promptText="Ej: ABC123"
                                GridPane.columnIndex="1" GridPane.rowIndex="0"
                                style="-fx-font-size: 14;"/>
+                    <Button text="Cargar Foto de Placa" onAction="#handleCargarFoto"/>
 
                     <!-- TIPO -->
                     <Label text="Tipo:" GridPane.columnIndex="2" GridPane.rowIndex="0"
